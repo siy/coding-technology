@@ -351,6 +351,12 @@ building the gap closed.
   at least a one-line reason. (Assumed unless you want uniform depth.)
 - **Prototyping sandbox** for INVENTED techniques: likely a branch/module of the
   spine app or a scratch Aether project; needed before those chapters finalize.
+- **Exploring prior art** (2026-12-09, proposed). Cross-book item: shape, controls and open questions in
+  `book-pfd-meta/PLANNED-CHANGES.md` item 24. Built in while the book is a draft rather than retrofitted.
+  Framed as the lineage of mechanisms (sagas, durable execution, consistency models), each entry saying
+  where Aether coincides and where it differs. `references.md` today cites sagas, Kleppmann, Parnas and the
+  Restate and Temporal documentation. Open: Q2 (products as prior art, or only the mechanisms they
+  implement), which touches the runtime-family positioning.
 
 ---
 

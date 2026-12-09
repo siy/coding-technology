@@ -164,6 +164,24 @@ Scope of the change, as found 2026-11-26:
 Marked guess, owner to confirm: the lower bound ("fewer than two steps is a Leaf") is a definition, not a
 complexity limit, so it stays a rule.
 
+### 12. Comparison becomes "Exploring prior art" (2026-12-09) — `proposed`, for 5.3.0 (Q4)
+
+Cross-book item. The shape, the controls and the open questions Q1-Q8 are in
+`book-pfd-meta/PLANNED-CHANGES.md` item 24.
+
+- `comparison.md` (ROP, vavr, Arrow-kt) already has the closest form: *What JBCT Borrows / What JBCT Adds /
+  Key Difference / Verdict*. Rework *Verdict* into *What we took / where we part*, and retitle the chapter.
+  The exercises and summary (`comparison.md:190-218`) follow.
+- Missing design lineage (searched `book/*.md`, 2026-12-09):
+  - Alexis King, *Parse, Don't Validate* (2019): no credit found, although `parse-dont-validate.md` is a
+    whole chapter. PFD cites it (`book-pfd/references.md:14`).
+  - Parnas 1972: not cited in JBCT. It is the decomposition-by-change lineage.
+  - Chassaing, the Decider: pure `decide`/`evolve` with I/O at the edge, the same split as Leaf and
+    Sequencer with adapters at the boundary.
+- Do not bring back the Layered / Hexagonal / Clean Architecture sections as prior-art entries without a
+  ruling. 5.1.0 removed them (CHANGELOG, *Removed*) because their co-existence framing contradicts *Project
+  Structure* and *Process-First Design*.
+
 ## Shipped
 
 - **5.0.0** (2026-08-28): item 11 — *Construction that scales* paragraph in the Introduction's

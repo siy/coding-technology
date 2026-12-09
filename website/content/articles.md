@@ -5,6 +5,11 @@ works it out at article length — the canonical copy lives here.
 
 ## The method
 
+**[Valuable Refusal: Scaling Made Explicit](/articles/valuable-refusal/)**
+When a service says no, the no can say who said it and why. Follow it to where it started and add
+capacity there, nowhere else; when the cause is outside your system, add nothing and call a human.
+Explained first with a restaurant, then with plain HTTP and a container orchestrator.
+
 **[Design Metaprinciples: Less Art, More Engineering](/articles/design-metaprinciples/)**
 Principles shape a design; metaprinciples shape how the principles are chosen. Five questions asked
 of every design decision (how many ways, where to cut, what may I claim, how much, how to enforce),

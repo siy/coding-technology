@@ -802,6 +802,11 @@ const LANDING_PAGES = [
     related: [{ href: '/articles/', label: 'All articles', note: 'back to the list' }]
   },
   {
+    src: 'articles/valuable-refusal.md', out: 'articles/valuable-refusal/index.html',
+    crumb: crumbSub('/articles/', 'Articles', 'Valuable Refusal'), nav: 'articles',
+    related: [{ href: '/articles/', label: 'All articles', note: 'back to the list' }]
+  },
+  {
     src: 'articles/architecture-derived-not-chosen.md', out: 'articles/architecture-derived-not-chosen/index.html',
     crumb: crumbSub('/articles/', 'Articles', 'How Architecture Emerges'), nav: 'articles',
     related: [{ href: '/articles/', label: 'All articles', note: 'back to the list' }]

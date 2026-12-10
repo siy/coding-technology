@@ -36,7 +36,7 @@ In system terms, the restaurant comes down to three rules.
 
 1. **Refuse before you start.** If you cannot take the work, say so before doing any of it. Then a retry is always safe, because nothing happened.
 2. **Pass the no up unchanged.** Whoever said no first signs it, with a cause. Everyone between that point and the user carries the note as it is, and does not retry.
-3. **Grow only where the no started.** Count the notes. Add capacity to the origin, never to the relays in front of it. If the cause is a dependency you do not control, add nothing and call a human.
+3. **Grow only where the no started.** Count the refused work, not the notes: a retry is the same work asking again. Add capacity to the origin, never to the relays in front of it. If the cause is a dependency you do not control, add nothing and call a human.
 
 None of this needs a tracing system, a model of your topology, or a team of people reading dashboards during an incident. The refusal carries its own diagnosis.
 
@@ -73,7 +73,7 @@ The header name here is illustrative. What matters is what it carries: who refus
 
 **The edge counts, then strips.** The edge records each refusal by origin and cause, then removes the header before the response leaves your network. Your internal topology is nobody else's business. The client sees a normal 503 with `Retry-After`.
 
-**The scaler reads the count.** The counts become a metric, refusals per origin and cause over a short window, and the orchestrator's autoscaler scales on that metric instead of on how busy a service looks. Forty `pricing; cause=own` refusals in a minute scale the pricing deployment. They do not touch checkout, which was only waiting. Any autoscaler that accepts a custom metric can do this; the rule lives in what you feed it.
+**The scaler reads the count.** The counts become a metric, refused work per origin and cause over a short window, and the orchestrator's autoscaler scales on that metric instead of on how busy a service looks. Forty pieces of work refused with `pricing; cause=own` in a minute scale the pricing deployment. They do not touch checkout, which was only waiting. Any autoscaler that accepts a custom metric can do this; the rule lives in what you feed it.
 
 **A dependency cause scales nothing.** Refusals that say `cause=dependency; dep=tax-rates-db` raise an alert instead. Adding pricing instances in front of a saturated database would send the database even more traffic, which is the restaurant hiring waiters again.
 
@@ -85,11 +85,13 @@ The same applies to the most fashionable dependency of the year. If your service
 
 ## What it cannot do
 
-Three limits come with the idea itself, and they are worth knowing before you build it.
+Four limits come with the idea itself, and they are worth knowing before you build it.
 
 **It only sees refusals.** A service that queues instead of refusing produces latency and no signal at all. Bounded queues and admission limits are not an option here, they are the price of entry. The kitchen has to be allowed to say no.
 
 **Own must exclude waiting.** If a service counts time spent waiting on its dependencies as its own load, relays will blame themselves and the whole scheme degrades into busy-looking waiters again. The bulkhead split above is what prevents it.
+
+**A retry is not a new customer.** A client told `Retry-After: 1` comes back a second later and collects another note for the same work. Count notes and five persistent clients look like forty, and the error feeds itself: refusals cause retries, retries look like demand, demand adds pods. If the clients are yours, an attempt header lets the edge count first attempts as demand and keep retries as a separate series, which says something else: how long refused work keeps waiting. If they are not, the edge can deduplicate on a request or idempotency key over the window, and can grow `Retry-After` for a key that keeps coming back. The refusals still point at the right service either way; what retries distort is how much to add.
 
 **Moving bottlenecks are found one round at a time.** Scale the grill, and next Friday the fryer may be the slowest station. The system will find it, because the fryer starts writing notes, but it finds it one step later. If you know two tiers always saturate together, scaling one at a time costs you a round per step.
 

@@ -67,15 +67,17 @@ Retry-After: 1
 Refused-By: pricing; cause=own
 ```
 
-The header name here is illustrative. What matters is what it carries: who refused, and why. There are two kinds of why. `cause=own` means "my own limit is full, more of me would help". `cause=dependency; dep=tax-rates-db` means "I am fine, the thing I depend on is not".
+The header name here is illustrative. What matters is what it carries: who refused, and why. There are three kinds of why. `cause=own` means "my own limit is full, more of me would help". `cause=dependency; dep=tax-rates-db` means "I am fine, the thing I depend on is not". `cause=policy` means "you have used up your allowance": a rate limit or a quota, which usually travels as a 429 rather than a 503. Only the first one buys servers.
 
 **Relays pass it on.** When checkout receives a signed 503 from pricing, it does not retry (pricing already tried its neighbours) and it does not sign over the top. It returns the 503 upward with the `Refused-By` header untouched. One subtlety: the signature survives the trip, but the retry safety may not. Checkout might have done something before it called pricing, so a relayed refusal says where the bottleneck is, not that the whole request was free of side effects.
 
-**The edge counts, then strips.** The edge records each refusal by origin and cause, then removes the header before the response leaves your network. Your internal topology is nobody else's business. The client sees a normal 503 with `Retry-After`.
+**The edge counts, then strips.** The edge records each refusal by origin and cause, then removes the header before the response leaves your network. Your internal topology is nobody else's business. The client sees a normal 503, or 429, with `Retry-After`.
 
 **The scaler reads the count.** The counts become a metric, refused work per origin and cause over a short window, and the orchestrator's autoscaler scales on that metric instead of on how busy a service looks. Forty pieces of work refused with `pricing; cause=own` in a minute scale the pricing deployment. They do not touch checkout, which was only waiting. Any autoscaler that accepts a custom metric can do this; the rule lives in what you feed it.
 
 **A dependency cause scales nothing.** Refusals that say `cause=dependency; dep=tax-rates-db` raise an alert instead. Adding pricing instances in front of a saturated database would send the database even more traffic, which is the restaurant hiring waiters again.
+
+**A policy cause scales nothing and goes nowhere.** A refusal for a rate limit or a quota says nothing about capacity: count it, and a client being throttled would buy itself more servers. It is never sent on to a neighbour or retried there either. Each instance holds a share of one limit, so passing the request along would hand the client a second share, then a third. Its `Retry-After` is the time until the window resets. The edge reports these refusals apart from the capacity counts, because a customer hitting their ceiling is a business signal, not an operational one.
 
 There is one design detail that makes the whole thing honest. "Own" must mean "my own limit is full", never "I am waiting on someone". So give each outbound dependency its own small pool of connections, separate from the instance's own limit (engineers call this a bulkhead). When pricing's own limit fills, the cause is `own`. When its pool for the database fills, the cause is `dependency`. Waiting stops looking like work.
 

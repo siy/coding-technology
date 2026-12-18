@@ -1445,6 +1445,80 @@ residual state". The text does not say whether inverses run in reverse execution
 state" after confirmation is undefined (confirmation converts the hold, so there may be no hold left to
 release). State the order and name the residue.
 
+## 24. Exploring prior art: one dedicated section per book (2026-12-09) `proposed` `[PFD]` `[JBCT]` `[AS]` `[Aether]`
+
+(Number 23 is taken by an item on a held branch.)
+
+**Owner proposal 2026-12-09.** Citations, references and quotes are spread as a thin layer across the
+four books. Each book gets one place where the sources, works, papers and approaches it relates to are
+discussed precisely: where they coincide with the book, where they differ, and why. The register is
+*exploring prior art*, never contradiction and never a verdict.
+
+**Why the thin layer fails.** On 2026-12-08 a search of the books reported Command Context Consistency
+as absent; `book-pfd/references.md:11` cites Fritzsche's paper. A layer that defeats a deliberate search
+also defeats a reader looking for "this reinvents X", and leaves the book's novelty unbounded.
+
+**Shape (proposed).** One entry per source:
+1. what the work is (author, title, version or date);
+2. where it coincides with this book, with chapter pointers;
+3. where it differs, and why;
+4. what this book took from it, credited.
+
+Inline citations stay and point at their entry. `references.md` stays the bibliography; the new section
+carries the discussion.
+
+**Per book.**
+- JBCT: planned change 12 (`book/PLANNED-CHANGES.md`): `comparison.md` becomes the prior-art chapter.
+- PFD: a new chapter or appendix (Q3). Candidate entries, before the inventory (Q5) settles the list:
+  - already engaged somewhere: Parnas 1972 (inline only); Fritzsche, CCC (references only); Jacobson and
+    Cockburn use cases (`foundations.md:162`); Brooks; King; Loth; Poltorak; residuality (item 21);
+  - not engaged anywhere: Pellegrini and Savic, Dynamic Consistency Boundary; Dymitruk, Event Modeling;
+    Chassaing, the Decider; Reenskaug and Coplien, DCI [unverified: from memory, primary source not yet
+    read]; Coplien and Harrison, *Organizational Patterns of Agile Software Development* (BuildPrototypes,
+    ClearTheFog as quoted there, ConwaysLaw as a pattern beside the bound in `closing.md:32`); Lowy,
+    volatility-based decomposition (cited in AS only).
+  - PFD-specific fit: BuildPrototypes says to alternate prototyping with use-case modelling (Whitenack, as
+    quoted in the pattern) and to adapt a prototype's design, not its code. That sits beside the spirals.
+- AS: planned change 7 (`book-arch-meta/PLANNED-CHANGES.md`): widen the existing shelf, no new section.
+- Aether: open item in `book-aether-meta/BOOK-PLAN.md` section 7, built in while the book is a draft.
+
+**Controls, binding on every entry.**
+1. Every coincides/differs sentence comes from a primary-source read with its location cited, never from
+   memory or a summary. A second reader checks each entry before merge.
+2. Each entry is stamped with the version read and the date. Living sources are snapshots once published:
+   Ortega's CEV is a proposal of 2026-12-08; Loth's theory is still developing by his own account.
+3. Vocabulary rules hold in full: SOLID is absent entirely; no teardown of DDD, microservices or products.
+   Similarity and difference only.
+4. Novelty is bounded here: a claim of novelty in an introduction or chapter must survive this section.
+
+**Sources recorded from the 2026-12-08 intake.**
+- Manuel Ortega, "CEV: the shared way to build information systems", LinkedIn, 2026-12-08,
+  <https://www.linkedin.com/pulse/cev-shared-way-build-information-systems-manuel-ortega-6wbke/>.
+  A synthesis of the event-sourcing lineage (Event Modeling, CQRS, the Decider, CCC, DCB, vertical slices).
+  Cite its primary sources rather than the post. Points worth an entry: rule 3 (a decision is recorded only
+  while the facts it read still hold) is a mechanism-named guarantee; "slices are coupled only through
+  events" moves the coupling into event schemas, and CEV lists schema change as unsolved, which matches the
+  open contract-evolution seam.
+- Coplien and Harrison, BuildPrototypes,
+  <https://www.orgpatterns.com/organizational-patterns-of-agile-software-development/bookoutline/thepatternlanguages/organizationdesignpatterns/buildprototypes>.
+  Authors per <https://www.orgpatterns.com/site-overview>; publication year not stated there.
+
+**Open questions (owner).**
+- **Q1. DDD:** in (aggregates, bounded contexts, as similarity and difference) or explicitly out? PFD cannot
+  honestly omit aggregates, and the register sits close to the no-teardown line.
+- **Q2. Products in Aether:** Temporal and Restate as prior art, or only the mechanisms and papers they
+  implement (sagas, durable execution)? Touches the no-competitor rule and the runtime-family positioning.
+- **Q3. PFD placement:** a chapter (the argument is part of the book) or an appendix (the main line stays
+  clean)?
+- **Q4. Release targets:** JBCT 5.3.0 (open); PFD and AS next release. A new section reads as MINOR; widening
+  AS shelf entries may be a PATCH. Settle per `BOOK-VERSIONING.md`.
+- **Q5. Order:** proposed: a mechanical inventory first (source x book x location x inline-only or in
+  references), then the per-book lists, then JBCT first because 5.3.0 is open.
+- **Q6. Cross-book index on the site** (one page per source, derived from the entries): later, or never?
+- **Q7. AS:** widen the shelf only (proposed), or a full section like the others?
+- **Q8. Entry depth:** one paragraph per source, or long form for the few that carry weight (Parnas, use
+  cases, CCC and DCB) and one line for the rest?
+
 ## Release scope & versions
 
 **Historical — this block planned the 1.3.0 round and is kept for the record.** Each book's version is

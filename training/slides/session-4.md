@@ -167,33 +167,7 @@ void belowFloorReportsCorrectValues() {
 
 ---
 
-## Slide 10: Property-Based Testing
-
-```java
-import static org.pragmatica.testing.Arbitrary.*;
-import static org.pragmatica.testing.PropertyTest.*;
-
-@Test
-void validBidsAlwaysExceedFloor() {
-    var amounts = longs(1, 200).map(BigDecimal::valueOf);
-
-    Result<PropertyResult> result = forAll(amounts, amounts)
-        .tries(1000)
-        .check((floor, bid) -> {
-            Result<BigDecimal> r = applyFloor(bid, floor);
-            return bid.compareTo(floor) >= 0
-                ? r.isSuccess()
-                : r.isFailure();
-        });
-
-    assertTrue(result.isSuccess());
-    assertInstanceOf(PropertyResult.Passed.class, result.unwrap());
-}
-```
-
----
-
-## Slide 11: Testing Async Code
+## Slide 10: Testing Async Code
 
 ```java
 @Test
@@ -213,7 +187,7 @@ void auctionCompletesWithValidBids() {
 
 ---
 
-## Slide 12: Team Adoption Strategy
+## Slide 11: Team Adoption Strategy
 
 **Phase 1: Foundation (Week 1-2)**
 - Learn Result, Option, Promise basics
@@ -232,7 +206,7 @@ void auctionCompletesWithValidBids() {
 
 ---
 
-## Slide 13: JBCT CLI in CI/CD
+## Slide 12: JBCT CLI in CI/CD
 
 **Maven plugin configuration:**
 
@@ -265,7 +239,7 @@ Run: `mvn jbct:check`
 
 ---
 
-## Slide 14: Gradual Enforcement
+## Slide 13: Gradual Enforcement
 
 **Phase 1: Observe (Week 1-2)**
 ```xml
@@ -299,7 +273,7 @@ Run: `mvn jbct:check`
 
 ---
 
-## Slide 15: GitHub Actions Integration
+## Slide 14: GitHub Actions Integration
 
 ```yaml
 name: JBCT Validation
@@ -335,7 +309,7 @@ jobs:
 
 ---
 
-## Slide 16: GitLab CI Integration
+## Slide 15: GitLab CI Integration
 
 ```yaml
 stages:
@@ -374,7 +348,7 @@ test:
 
 ---
 
-## Slide 17: Code Review Checklist
+## Slide 16: Code Review Checklist
 
 ```
 □ No raw null returns - use Option
@@ -389,7 +363,7 @@ test:
 
 ---
 
-## Slide 18: Common Migration Anti-patterns
+## Slide 17: Common Migration Anti-patterns
 
 **Anti-pattern 1: Wrapping too deep**
 ```java
@@ -412,7 +386,7 @@ return validateBid(response).fold(_ -> null, bid -> bid);
 
 ---
 
-## Slide 19: The Right Unwrap Patterns
+## Slide 18: The Right Unwrap Patterns
 
 ```java
 // At API boundaries (controllers)
@@ -433,7 +407,7 @@ BigDecimal amount = parseAmount(input)
 
 ---
 
-## Slide 20: Example - Complete Request Flow
+## Slide 19: Example - Complete Request Flow
 
 ```java
 public class RtbController {
@@ -454,7 +428,7 @@ public class RtbController {
 
 ---
 
-## Slide 21: Measuring Success
+## Slide 20: Measuring Success
 
 **Code metrics:**
 - Reduced null checks
@@ -473,7 +447,7 @@ public class RtbController {
 
 ---
 
-## Slide 22: Summary
+## Slide 21: Summary
 
 **Migration:** Incremental, boundary-focused
 

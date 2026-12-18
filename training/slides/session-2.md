@@ -421,7 +421,7 @@ Geographic geo = new Geographic(country, null);
 geo.region().toLowerCase(); // NPE!
 
 // With Option:
-Geographic geo = new Geographic(country, Option.empty());
+Geographic geo = new Geographic(country, Option.none());
 geo.region()
    .map(Region::code)
    .fold(() -> "national", code -> code);

@@ -258,7 +258,7 @@ findCachedBid(userId)
 >
 > Example: cache lookup. We might have a cached value. If we do, use it. If not, compute fresh.
 >
-> Notice: no null check. `Option.option()` wraps nullable value safely. Empty cache returns `Option.empty()`, not null.
+> Notice: no null check. `Option.option()` wraps nullable value safely. Empty cache returns `Option.none()`, not null.
 >
 > The `orElse` provides fallback. Clean, readable, no if-null checks scattered everywhere.
 >

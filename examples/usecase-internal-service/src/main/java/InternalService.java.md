@@ -28,9 +28,9 @@ public class InternalService {
 
                      .flatMap(InternalService::validateBusinessRules)
 
-                     .onOk(InternalService::writeToDatabase)
+                     .onSuccess(InternalService::writeToDatabase)
 
-                     .onOk(InternalService::produceAuditLogKafkaMessage)
+                     .onSuccess(InternalService::produceAuditLogKafkaMessage)
 
                      .map(_ -> new OutputDTO("Thank", "you"));
 
@@ -40,11 +40,11 @@ public class InternalService {
 
         try {
 
-            return Result.ok(jsonMapper.readValue(requestBody.getBytes(), InputDTO.class));
+            return Result.success(jsonMapper.readValue(requestBody.getBytes(), InputDTO.class));
 
         } catch (Exception ex) {
 
-            return Result.err(new JsonParseError("Invalid request body", 1));
+            return Result.failure(new JsonParseError("Invalid request body", 1));
 
         }
 
@@ -60,19 +60,19 @@ public class InternalService {
 
                      .filter(dto -> dto.value2 != null, _ -> new InvalidUserInputError("Missing value2", 4))
 
-                     .tryOf(dto -> Integer.parseInt(dto.value2),
-                            _ -> new InvalidUserInputError("Value2 must be digit", 5))
+                     .flatMap(dto -> Result.lift(_ -> new InvalidUserInputError("Value2 must be digit", 5),
+                                                () -> Integer.parseInt(dto.value2)))
 
-                     .fold(Result::err, _ -> Result.ok(inputDTO));
+                     .fold(Result::failure, _ -> Result.success(inputDTO));
 
     }
 
     private static Result<ServiceError, InputDTO> validateBusinessRules(InputDTO inputDTO) {
 
         if (inputDTO.value1.contains("business") || inputDTO.value2.contains("2")) {
-            return Result.err(new BusinessRuleError("Illegal values", 6));
+            return Result.failure(new BusinessRuleError("Illegal values", 6));
         } else {
-            return Result.ok(inputDTO);
+            return Result.success(inputDTO);
         }
 
     }

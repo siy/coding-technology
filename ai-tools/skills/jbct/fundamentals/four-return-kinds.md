@@ -211,7 +211,7 @@ public Result<Void> deleteUser(UserId id) { ... }
 // ✅ CORRECT
 public Result<Unit> deleteUser(UserId id) {
     // ... deletion logic
-    return Result.unitResult();  // or Result.ok(Unit.unit())
+    return Result.unitResult();
 }
 
 // ✅ CORRECT (Promise)

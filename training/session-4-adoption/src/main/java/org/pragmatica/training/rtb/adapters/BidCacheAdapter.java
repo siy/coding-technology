@@ -19,7 +19,7 @@ public final class BidCacheAdapter {
 
     /// Find a bid by ID, returning Option instead of nullable.
     ///
-    /// Uses Option.option() to convert null to Option.empty().
+    /// Uses Option.option() to convert null to Option.none().
     public Option<Bid> findBid(String id) {
         return Option.option(legacyCache.getBid(id))
             .map(cached -> Bid.bid(cached.dspId(), cached.amount(), cached.markup()));

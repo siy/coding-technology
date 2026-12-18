@@ -62,9 +62,7 @@ implementation 'org.pragmatica-lite:core:1.0.0-rc4'
 
 ```java
 Option.some(value)           // Create present option
-Option.present(value)        // Alias for some()
 Option.none()                // Create empty option
-Option.empty()               // Alias for none()
 Option.option(nullable)      // null -> none, value -> some
 Option.from(Optional<T>)     // Convert Java Optional
 ```
@@ -73,17 +71,14 @@ Option.from(Optional<T>)     // Convert Java Optional
 
 ```java
 Result.success(value)        // Create success
-Result.ok(value)             // Alias for success()
 Result.unitResult()          // Success with Unit value
 Result.failure(cause)        // Create failure (prefer cause.result())
-Result.err(cause)            // Alias for failure()
 ```
 
 ### Promise
 
 ```java
 Promise.success(value)                   // Resolved success
-Promise.ok(value)                        // Alias for success()
 Promise.unitPromise()                    // Resolved with Unit
 Promise.failure(cause)                   // Resolved failure (prefer cause.promise())
 Promise.resolved(Result<T> result)       // Resolved from result

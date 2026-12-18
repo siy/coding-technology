@@ -26,7 +26,7 @@ Failures implement `Cause`:
 public interface Cause {
     String message();
     default boolean isTerminal() { return false; }
-    default Option<Cause> source() { return Option.empty(); }
+    default Option<Cause> source() { return Option.none(); }
     default <T> Result<T> result() {...}
     default <T> Promise<T> promise() {...}
 

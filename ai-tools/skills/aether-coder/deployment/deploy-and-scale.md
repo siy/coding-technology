@@ -80,16 +80,17 @@ Parsed keys per slice: `artifact`, `instances`, `minAvailable`, `maxInstances`, 
 
 ## Deployment Strategies
 
-`aether deploy <coords>` replaces the running version in place, the same immediate deploy as `blueprints deploy`. To prove a version on live traffic first, use a gradual strategy (`--canary`; `--blue-green` and `--rolling` also exist) whose promotion is gated on measured health:
+`aether deploy <coords>` is the same immediate deploy as `blueprints deploy`. It takes every changed slice down until the new version serves; more instances do not help. A rollout keeps the old version loaded beside the new one:
 
 ```bash
-aether deploy org.example:my-app:1.1.0 --canary --traffic 5 --error-rate 0.01 --latency 500
-aether deploy promote  <deploymentId> --traffic 25
+aether deploy org.example:my-app:1.1.0 --canary -n 3
+aether deploy status   <deploymentId>
+aether deploy promote  <deploymentId>   # records the next stage
 aether deploy complete <deploymentId>
 aether deploy rollback <deploymentId>
 ```
 
-The canary starts at 5 percent of traffic and holds; `--error-rate` and `--latency` are the gates it measures against.
+Both versions do real work from the start: HTTP requests, scheduled tasks, ephemeral topic messages. Write schema, message and side-effect changes so that the two can run together. A rollout does not split traffic, and nothing evaluates health, promotes or rolls back for you. `--traffic`, `--error-rate`, `--latency`, `--drain-timeout` and `--manual-approval` are accepted and have no effect: do not generate them. `--blue-green` and `--rolling` also run both versions side by side.
 
 ## Monitoring
 

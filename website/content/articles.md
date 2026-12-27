@@ -39,6 +39,14 @@ Type inference has refused to guess for fifty years and build systems learned th
 decomposition methods never did. Three clauses, the five things they forbid, and a definition of
 engineering stated as a ratio rather than a badge.
 
+**[Software's Industrialization Moment](/articles/softwares-industrialization-moment/)**
+Electronics has standard parts, and software still invents its resistors. What changes when the
+parts of a backend become standard too.
+
+**[The Quiet Consensus](/articles/the-quiet-consensus/)**
+People from different languages and traditions keep arriving at one conclusion without coordinating:
+the business process, not the data entity, is the natural unit of decomposition.
+
 **[Java Backend Design Technology: A Process-First Methodology](/articles/jbdt-process-first-methodology/)**
 The design phase of the technology: deriving structure from the process rather than from a model
 of the nouns.
@@ -69,6 +77,20 @@ Four kinds of test, each derived from a property of the code rather than chosen 
 A staged builder when some fields have defaults: optional fields move to the end of the chain, and
 default methods finish the object in one call.
 
+**[When Types Become the Business Language](/articles/when-types-become-the-business-language/)**
+"The customer may not exist" and "placing the order might fail" are statements about the business.
+Return types can say them directly.
+
+**[We Should Write Java Code Differently: Let's Get Practical](/articles/lets-get-practical/)**
+Three types, `Option`, `Result` and `Promise`, and the few operations they share.
+
+**[We Should Write Java Code Differently: The DI Confusion](/articles/the-di-confusion/)**
+Dependency injection assembles an application, and it also acquired a second job: providing its
+infrastructure. The two belong apart.
+
+**[We Should Write Java Code Differently: Less Language, More Business](/articles/less-language-more-business/)**
+How much of a service method is about the business, and how much is ceremony around it.
+
 ## Adoption
 
 **[Fail-Safe Your Legacy Java in One Sprint](/articles/fail-safe-legacy/)**
@@ -84,3 +106,7 @@ A runtime that removes the framework instead of adding one.
 
 **[No Framework, No Pain: Writing Aether Slices](/articles/no-framework-no-pain/)**
 What writing a slice actually looks like, end to end.
+
+## Earlier writing
+
+[The other articles, by year](/articles/earlier/), are on dev.to and Medium.

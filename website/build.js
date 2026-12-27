@@ -583,6 +583,17 @@ const LANDING_PAGES = [
       { href: '/method/pfd/course/', label: 'PFD course', note: 'start learning' },
       { href: '/method/', label: 'The Method', note: 'parent' },
       { href: '/method/architecture-synthesis/', label: 'Architecture Synthesis', note: 'next step' },
+      { href: '/method/process-specification/', label: 'Process Specification', note: 'write the process down' },
+      { href: '/method/glossary/', label: 'Series glossary', note: 'reference' }
+    ]
+  },
+  {
+    src: 'website/content/process-specification.md', out: 'method/process-specification/index.html',
+    crumb: crumbSub('/method/', 'The Method', 'Process Specification'), nav: 'method',
+    description: 'Process Specification: a business process written in Markdown, completely enough that nobody has to guess. The pspec tool checks it, draws it, and works out what is undone when a step fails.',
+    related: [
+      { href: '/method/', label: 'The Method', note: 'parent' },
+      { href: '/method/pfd/', label: 'Process-First Design', note: 'how to find the process' },
       { href: '/method/glossary/', label: 'Series glossary', note: 'reference' }
     ]
   },
@@ -725,6 +736,42 @@ const LANDING_PAGES = [
       { href: '/method/', label: 'The Method', note: 'the books behind the arguments' },
       { href: '/java/', label: 'The Java Realization', note: 'how it is written in code' }
     ]
+  },
+  {
+    src: 'articles/softwares-industrialization-moment.md', out: 'articles/softwares-industrialization-moment/index.html',
+    crumb: crumbSub('/articles/', 'Articles', 'Software\'s Industrialization Moment'), nav: 'articles',
+    related: [{ href: '/articles/', label: 'All articles', note: 'back to the list' }]
+  },
+  {
+    src: 'articles/when-types-become-the-business-language.md', out: 'articles/when-types-become-the-business-language/index.html',
+    crumb: crumbSub('/articles/', 'Articles', 'When Types Become the Business Language'), nav: 'articles',
+    related: [{ href: '/articles/', label: 'All articles', note: 'back to the list' }]
+  },
+  {
+    src: 'articles/the-quiet-consensus.md', out: 'articles/the-quiet-consensus/index.html',
+    crumb: crumbSub('/articles/', 'Articles', 'The Quiet Consensus'), nav: 'articles',
+    related: [{ href: '/articles/', label: 'All articles', note: 'back to the list' }]
+  },
+  {
+    src: 'articles/less-language-more-business.md', out: 'articles/less-language-more-business/index.html',
+    crumb: crumbSub('/articles/', 'Articles', 'Less Language, More Business'), nav: 'articles',
+    related: [{ href: '/articles/', label: 'All articles', note: 'back to the list' }]
+  },
+  {
+    src: 'articles/the-di-confusion.md', out: 'articles/the-di-confusion/index.html',
+    crumb: crumbSub('/articles/', 'Articles', 'The DI Confusion'), nav: 'articles',
+    related: [{ href: '/articles/', label: 'All articles', note: 'back to the list' }]
+  },
+  {
+    src: 'articles/lets-get-practical.md', out: 'articles/lets-get-practical/index.html',
+    crumb: crumbSub('/articles/', 'Articles', 'Let\'s Get Practical'), nav: 'articles',
+    related: [{ href: '/articles/', label: 'All articles', note: 'back to the list' }]
+  },
+  {
+    src: 'website/content/articles-earlier.md', out: 'articles/earlier/index.html',
+    crumb: crumbSub('/articles/', 'Articles', 'Earlier writing'), nav: 'articles',
+    description: 'Articles by Sergiy Yevtushenko from 2019 on that are published on dev.to and Medium and not hosted here, listed by year.',
+    related: [{ href: '/articles/', label: 'All articles', note: 'back to the list' }]
   },
   {
     src: 'articles/engineering-is-the-checkable-fraction.md', out: 'articles/engineering-is-the-checkable-fraction/index.html',

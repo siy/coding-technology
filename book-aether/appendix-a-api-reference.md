@@ -288,7 +288,7 @@ aether -c <node>:8080 artifacts push  <group>:<artifact>:<version>
 aether -c <node>:8080 blueprints deploy <group>:<artifact>:<version> --wait
 aether scale <coords> -n <instances> --placement WORKER_PREFERRED --wait
 aether cluster scale <provider> worker --count <n>
-aether deploy <coords> --canary --traffic 5 --error-rate 0.01 --latency 500
+aether deploy <coords> --canary -n <instances>   # old and new side by side; no traffic split, no health gates
 aether deploy promote|complete|rollback <deploymentId>
 aether cluster destroy --cluster=<name> --yes    # exit 4 = cleanup failed, registry kept
 ```

@@ -435,8 +435,8 @@ for the exact artifact and method, sorts them by node id, removes any node that 
 no longer considers reachable, and picks the next one round-robin, with a counter per artifact
 and method. The local node is one candidate among the others, with no preference; the invoker has a
 cache-affinity hook that could bias the pick, and nothing registers it at rc5. While a
-deployment is shifting traffic between two versions the pick is weighted instead; that belongs to
-rolling updates. If nothing is left after filtering on the first selection, the call fails at once with
+rollout runs two versions side by side, a call still goes to exactly the version its caller names;
+the registry has a weighted pick between versions, and nothing calls it yet. If nothing is left after filtering on the first selection, the call fails at once with
 `No endpoint found for slice/method`; after a refused write the same empty selection ends the call
 with `NoInstanceAccepted` instead.
 

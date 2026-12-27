@@ -500,7 +500,7 @@ JBCT's architectural model: [External](#external-zone) (outside systems), [Adapt
 *Defined in: JBCT*
 
 **Three-Zone Framework** {#three-zone-framework}
-JBCT's abstraction-level model, used to keep a function at one level: **Zone 1** is the use case entry point, **Zone 2** is orchestration (step interfaces), **Zone 3** is implementation (leaves). A function may call its own zone or one level down. Zone 2 names the *intent* of an operation, Zone 3 names the *mechanism* — which is why a step interface called `FetchUserData` is a defect and `LoadUserData` is not. Not the same as the [Three Zones](#three-zones) architectural model.
+JBCT's abstraction-level model, used to keep a function at one level: **Zone 1** is the use case entry point, **Zone 2** is orchestration (step interfaces), **Zone 3** is implementation (leaves). A function may call its own zone or one level down. Zone 2 names the *intent* of an operation, Zone 3 names the *mechanism* — which is why a step interface called `FetchUserData` is a defect and `LoadUserData` is not. Not the same as the [Three Zones](#three-zones) architectural model. Adapted from [Derrick Brandt's article on clean code](https://medium.com/@brandt.a.derrick/how-to-write-clean-code-actually-5205963ec524).
 *Defined in: JBCT*
 
 **TimeSpan** {#timespan}

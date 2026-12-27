@@ -8,6 +8,10 @@ Business intent goes into Process-First Design, which asks what the application 
 
 The next layer, where these decisions become running Java code, lives on the [Java half](/java/) of this site.
 
+## Write the process down
+
+A process you have found still has to be written down so that others can check it. [Process Specification](/method/process-specification/) is a small language for that: a Markdown file that people read and a tool checks. It is new and still changing.
+
 ## Methodology, not framework
 
 Neither book asks you to adopt a library or a runtime. Both are procedures: a fixed set of questions, applied to your business and your service-level objectives, that produce a specific answer for your system. Nothing here locks you into a stack.
@@ -20,5 +24,6 @@ Both methods have a free course edition on this site: [Process-First Design](/me
 
 - [Process-First Design](/method/pfd/)
 - [Architecture Synthesis](/method/architecture-synthesis/)
+- [Process Specification](/method/process-specification/)
 - [Glossary](/method/glossary/)
 - [Counterexamples](/method/counterexamples/)

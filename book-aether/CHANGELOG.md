@@ -146,6 +146,13 @@ will mark the first edition released to readers.
   `Shipping` slice.
 
 ### Fixed
+- **Rollouts described as they work today** (*Part IV, "Shipping a new version without a window"*; one
+  phrase in *Part V*, the call selection paragraph in *Part VI*, the command in *Appendix A*), checked
+  at pragmatica `release-1.0.0-rc6` `0b36acc417`. A rollout runs two versions side by side; it does not
+  split traffic by percentage, and nothing evaluates error rate or latency. `--traffic`,
+  `--error-rate`, `--latency`, `--drain-timeout` and `--manual-approval` have no effect. A plain deploy
+  takes changed slices down until the new version serves. The A/B test endpoints are removed from the
+  text, because they are no longer in the code.
 - Corrections verified at pragmatica `release-1.0.0-rc6` `54de803dbc`, source only:
   - *Appendix A*, "Configuration layering": stated most-specific-wins as blueprint `resources.toml` < `aether.toml` <
     `slices/<Slice>.toml`, which inverts the slice layer and names a file that is not a layer. It now reads first-wins

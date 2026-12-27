@@ -107,7 +107,8 @@ manual saga, whose reversals live on each step's failure channel; the durable le
 over a fenced entity is the designed successor, and this book has told you exactly how
 much of it is real. Around all of it, the operational shell: one blueprint deployed
 unchanged from Forge to production, payment scaled to fifty instances while catalog
-idles at one, a canary gated on measured error rate, every request traceable by an id no
+idles at one, a new version run beside the old one until you
+decide, every request traceable by an id no
 handler ever threaded, and a cluster that goes passive rather than split-brained when a
 partition takes its majority.
 

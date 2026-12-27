@@ -94,38 +94,50 @@ up alongside it.
 ## Shipping a new version without a window
 
 A new orders version is ready at two on a Tuesday. You want it live without a maintenance window,
-and without betting the whole fleet on it being correct. The basic deploy replaces the running
-version in place — `aether deploy <coords>`, the same immediate deploy as `blueprints deploy`. For
-a version you want to prove on real traffic first, the zero-downtime strategies shift traffic
-gradually and gate promotion on live health:
+and without betting everything on it being correct. The basic deploy, `aether deploy <coords>`, is
+the same immediate deploy as `blueprints deploy`, and it does not give you that. It orders the old
+version of every changed slice to unload as soon as the new version is the target, so those slices
+are down until the new version serves, and more instances do not help. A rollout keeps the old
+version loaded beside the new one until you say you are done:
 
 ```bash
-aether deploy org.example:orders:1.1.0 --canary --traffic 5 --error-rate 0.01 --latency 500
-aether deploy promote  <deploymentId> --traffic 25
-aether deploy complete <deploymentId>
-aether deploy rollback <deploymentId>     # or pull it
+aether deploy org.example:orders:1.1.0 --canary -n 3
+aether deploy status   <deploymentId>
+aether deploy promote  <deploymentId>     # records the next stage
+aether deploy complete <deploymentId>     # keeps the new version, ends the rollout
+aether deploy rollback <deploymentId>     # or makes the old version the target again
 ```
 
-The canary starts the new version at five percent of traffic and holds; `--error-rate` and
-`--latency` are the promotion gates it measures against. You widen it with `promote`, finish with
-`complete`, or undo with `rollback` — a first-class subcommand, backed by an automatic rollback
-manager when enabled, because a safe deploy is one you can reverse as easily as you made it.
-`--blue-green` and `--rolling` are the other two strategies; rolling can require manual approval per
-step.
+Read this as two versions running side by side, and nothing more. The new version does real work
+from the start, before any `promote`: a node that hosts it answers HTTP requests with it, its
+scheduled tasks run, and its ephemeral topic subscribers handle each message as well as the old
+version's do. `promote` records a stage and moves no traffic. So the two versions have to be safe
+to run together, and `rollback` does not undo what the new version has already done.
+
+You are the one who watches. Nothing compares the new version with the old one, and nothing
+promotes a rollout or rolls it back for you: read the metrics and logs of the new version before
+you `promote` and before you `complete`. The automatic rollback manager covers versions outside a
+rollout only.
+
+> _Not there yet: a rollout that gives the new version a chosen share of the traffic and checks its
+> health at each stage. That is planned. The command line already accepts options for it, and they
+> have no effect: `--traffic`, `--error-rate`, `--latency`, `--drain-timeout`, `--manual-approval`.
+> `--blue-green` and `--rolling` also run both versions side by side; blue-green has no single
+> moment when the traffic switches, and rolling does not shift it gradually._
 
 <!-- BANNER:deploy-mixed-version-434 status:rc3 remove-when:#434-ships -->
 > _Status as of rc3 (#434): these strategies roll a new **slice** version across a cluster whose
 > nodes all run the **same Aether release**. They are not a cluster-binary upgrade. There is no
 > version negotiation on the cluster wire yet, so nodes on different Aether protocol versions cannot
 > decode each other; the rule for upgrading Aether itself is rebuild-together — every node on one
-> release. Canary your application freely; upgrade the runtime as a fleet._
+> release. Roll your application out slice by slice; upgrade the runtime as a fleet._
 <!-- /BANNER:deploy-mixed-version-434 -->
 
-Why gate on live health: a new version's real behavior shows only under real traffic, so a canary
-that promotes on measured error rate and latency turns "we think it is fine" into "the numbers say
-it is fine at five percent, then twenty-five, then all." Rollback keeps the cost of being wrong
-down to the traffic you had already exposed — which is the whole point of not shipping to a hundred
-percent at once.
+Why run both versions at all: a new version's real behavior shows only under real work, and with
+the old version still loaded, going back does not have to wait for it to load again. What you do not
+get is a small blast radius. The share of requests that the new version answers depends on where
+they arrive and where its instances run, not on a number you chose. Decide on a rollout with that in
+mind.
 
 ## Reading what the cluster reports
 
@@ -162,9 +174,7 @@ across every slice and node it touched with no application code carrying it. The
 the runtime's, so it is uniform across your services instead of as good as each team remembered to
 make it.
 
-The management API is the wider operator surface too, beyond tracing and metrics. `GET/POST
-/api/ab-tests` (plus `/ab-tests/metrics`, `/ab-tests/create`, `/ab-tests/conclude`) drive a
-progressive rollout as an experiment with its own metrics rather than a bare canary percentage.
+The management API is the wider operator surface too, beyond tracing and metrics.
 `POST /api/cluster/migrate`, with a `/cluster/migrate/plan` dry run, relocates slice instances
 between nodes on request. `GET /api/dht/replication-map` reads the current partition-to-node
 assignment underneath entities and streams, the thing scaling and failover actually move. `GET`,

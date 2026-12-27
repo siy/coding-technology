@@ -144,11 +144,12 @@ Once you recognize a function's pattern, you apply pattern-specific review crite
 
 | Check | Question |
 |-------|----------|
-| **Single Responsibility** | Does it do exactly one thing? |
+| **No Steps Inside** | Can you name a step inside it? Then it is another pattern, usually a Sequencer, and not a Leaf |
 | **Purity (Business)** | No side effects? Same inputs -> same output? |
 | **Error Handling (Adapter)** | Are low-level exceptions wrapped in domain exceptions? |
 | **Naming** | Does the name describe the transformation? |
-| **Size** | Small enough to understand at a glance? |
+
+*Corrected 2026-12-27, after a reader's comment: this list asked whether a Leaf has a "single responsibility" and is "small enough to understand at a glance". Two reviewers can answer both differently, so neither belongs in a checklist. The first row now asks something they can point at in the code.*
 
 ### Reviewing a Sequencer
 
@@ -397,7 +398,7 @@ Having a vocabulary of pattern-based feedback makes reviews faster and more acti
 
 | Pattern | Common Issue | Review Comment |
 |---------|--------------|----------------|
-| **Leaf** | Does too much | "This leaf has multiple responsibilities. Extract X into a separate method." |
+| **Leaf** | Has steps inside | "This leaf has two steps inside, X and Y. Extract each; what remains is a Sequencer." |
 | **Leaf** | Side effects in business logic | "This calculation method logs/saves data. Extract side effects." |
 | **Sequencer** | Too many steps | "This has 8 steps. Group related steps into higher-level methods." |
 | **Sequencer** | Independent steps | "Steps 2 and 3 don't depend on each other. Consider parallel execution." |

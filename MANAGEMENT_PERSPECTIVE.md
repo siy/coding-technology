@@ -1,6 +1,6 @@
 # The Engineering Scalability Crisis: Why Standard Code Structures Matter More Than Ever
 
-**Version:** 2.0.2 | **For:** CTOs, VPs of Engineering, CEOs | **By:** [Pragmatica Labs](https://pragmaticalabs.io)
+**Version:** 2.0.3 | **For:** CTOs, VPs of Engineering, CEOs | **By:** [Pragmatica Labs](https://pragmaticalabs.io)
 
 ## The $3 Million Question
 
@@ -320,7 +320,7 @@ The adoption path is incremental, by the strangler fig pattern: extract a hot pa
 - **Infrastructure costs drop**: No Kubernetes cluster to manage, no service mesh, no YAML sprawl. Aether nodes are identical -- one deployment artifact at the infrastructure level.
 - **Scaling becomes automatic**: ML-based predictive autoscaling handles load changes. Two-level scaling (slice instances and cluster nodes) operates independently. Your team stops managing infrastructure.
 - **Fault tolerance is built in**: The cluster survives failure of less than half the nodes. Automatic recovery, zero human intervention.
-- **Deployment risk disappears**: Zero-downtime rolling updates with weighted traffic shifting and instant rollback.
+- **Deployments keep a way back**: A new version can run beside the old one, which stays loaded until your team decides to keep the new version or return. Shifting traffic in steps is planned.
 
 Performance as of v0.15.1: **6.5K requests/second at sub-millisecond latency** on a single laptop. 81 end-to-end tests against real 5-node clusters covering node failures, network partitions, and rolling restarts.
 
@@ -497,6 +497,6 @@ Start small. Measure rigorously. Scale deliberately.
 
 ---
 
-**Document Version**: 2.0.1 (2026-07-03)
+**Document Version**: 2.0.3 (2026-12-27)
 **Author**: [Pragmatica Labs](https://pragmaticalabs.io) -- Pragmatic Solutions for Java Teams
 **Technical Reference**: [JBCT book](book/index.md)

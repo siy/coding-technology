@@ -89,7 +89,7 @@ instances = 5
 
 Apply with one command: `aether blueprint apply commerce.toml`. The cluster resolves artifacts, loads slices, distributes instances across nodes, registers routes, and starts serving traffic. The cluster converges to the desired state automatically.
 
-**Infrastructure Independence.** Aether nodes are identical — there's only one deployment artifact to manage at the infrastructure level. Node updates and application deployments run on completely independent schedules. Update Java — roll it out across nodes without touching applications. Update the Aether runtime — same. Update business logic — deploy new slice versions without touching infrastructure. Each independently, each without downtime. This is the fundamental benefit of proper separation: when layers don't share a deployment unit, they don't share a deployment schedule.
+**Infrastructure Independence.** Aether nodes are identical — there's only one deployment artifact to manage at the infrastructure level. Node updates and application deployments run on completely independent schedules. Update Java — roll it out across nodes without touching applications. Update the Aether runtime — same. Update business logic — deploy new slice versions without touching infrastructure. Each independently. This is the fundamental benefit of proper separation: when layers don't share a deployment unit, they don't share a deployment schedule.
 
 ## Fault Tolerance: The 50% Rule
 
@@ -99,19 +99,19 @@ Leader failover is consensus-based and near-instant. Node replacement happens au
 
 When a node fails, the recovery is automatic. Requests to slices on the failed node are immediately retried on healthy nodes. A replacement node is provisioned. It connects to peers, restores consensus state from a cluster snapshot, re-resolves artifacts from the DHT, and re-activates assigned slices. Dead nodes are automatically removed from routing tables. The new leader reconciles stale state. No human intervention required.
 
-Canary deployment leverages this fault tolerance to bring a new version in gradually, with an operator-settable traffic split:
+A rollout uses the same redundancy to run a new version beside the old one, which stays loaded until you decide:
 
 ```bash
-aether deploy org.example:order-processor 2.0.0 --canary --traffic 25 -n 3
-aether deploy promote <id> --traffic 50
-aether deploy complete <id>          # 100% to v2, drain v1
+aether deploy org.example:order-processor:2.0.0 --canary -n 3
+aether deploy status   <id>
+aether deploy promote  <id>          # records the next stage
+aether deploy complete <id>          # keeps v2, ends the rollout
+aether deploy rollback <id>          # or makes v1 the target again
 ```
 
-Deploy during business hours. The first slice of traffic is 5% unless `--traffic` says otherwise; widen it with `promote` and watch it with `aether deploy status <id>`. If health degrades, `aether deploy rollback <id>` re-weights toward the previous version; requests already dispatched are unaffected.
+Both versions do real work from the start, before any `promote`, so they have to be safe to run together. A rollout does not split traffic by percentage yet: how much reaches the new version depends on where requests land and where its instances run. Nothing compares the health of the two versions for you either. Watch the metrics and logs of the new version before you `complete`, and run `rollback` yourself if they look wrong; it does not undo work the new version has already done. A plain `aether deploy` without `--canary` takes the changed slices down until the new version serves.
 
-The split is worth stating precisely, because "shift 25% of traffic" sounds more exact than what any cluster can do. It is per-node weighted selection over the endpoints that node currently knows, so a traffic change takes effect on each node as it observes the change. It is not atomic across the cluster and not instantaneous. Whether traffic then divides in the requested proportion is unverified: the mechanism is in the source, and no end-to-end test demonstrates the proportion. `--blue-green` and `--rolling` are the other two strategies, and the rolling one is a flag ahead of its server: the rolling-update API does not exist server-side ([#291](https://github.com/pragmaticalabs/pragmatica/issues/291)). Canary is the path this section describes.
-
-*Corrected 2026-09-05. This section was written against `aether update`, a real command at publication that the CLI later consolidated into `aether deploy --canary`; the guarantee sentence above replaces "instant rollback" and "traffic immediately shifts back", which claimed more than the mechanism provides. Mechanism verified at source by the Aether maintainer.*
+*Corrected 2026-12-27. Earlier versions of this section said that a canary starts at 5% of the traffic and is widened with `promote --traffic`. The options are accepted and have no effect; releasing in steps is planned. "Each without downtime" is removed above, because a plain deploy does not provide it. An earlier correction, of 2026-09-05, replaced the `aether update` command and the words "instant rollback". Checked against the source and the deployment guide of the coming release.*
 
 ## For Every Project: Legacy, Greenfield, And Everything Between
 

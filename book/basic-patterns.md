@@ -233,6 +233,8 @@ private Result<Discount> applyApplicableDiscount(User user) {
 
 ## The Three-Zone Framework
 
+> **Credit:** The zone-based approach to abstraction levels is adapted from [Derrick Brandt's article on clean code](https://medium.com/@brandt.a.derrick/how-to-write-clean-code-actually-5205963ec524), modified to fit JBCT patterns.
+
 Maintaining "single level of abstraction" becomes mechanical when you think of your codebase in three distinct zones, each with its own vocabulary:
 
 **Zone 1 (Use Case Level)**—High-level business goals:
@@ -640,6 +642,8 @@ record ValidatedRequest(...)
 ```
 
 ### Zone-Based Naming Vocabulary
+
+> **Credit:** Zone-based naming is adapted from [Derrick Brandt's article on clean code](https://medium.com/@brandt.a.derrick/how-to-write-clean-code-actually-5205963ec524), modified to fit JBCT patterns.
 
 **The zone is the constraint; the verb lists below are illustrative, not exhaustive.** A name is
 correct when its verb matches the altitude it is declared at, not when it appears in a table. The

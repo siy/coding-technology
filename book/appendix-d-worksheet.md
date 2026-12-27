@@ -118,7 +118,7 @@ Two nestings are allowed because each concern still appears once: `Result<Option
 | **Zone 2** | step interfaces the composition chains | the **intent** — what the workflow needs to happen |
 | **Zone 3** | business and adapter leaves | the **mechanism** — how it is done |
 
-A function calls its own zone or one level down. The verb tables in *Basic Patterns* are representative, never closed: a verb absent from them is unlisted, not wrong. The zone is the constraint.
+A function calls its own zone or one level down. The verb tables in *Basic Patterns* are representative, never closed: a verb absent from them is unlisted, not wrong. The zone is the constraint. The zone idea is adapted from [Derrick Brandt's article on clean code](https://medium.com/@brandt.a.derrick/how-to-write-clean-code-actually-5205963ec524).
 
 ### The patterns
 

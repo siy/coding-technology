@@ -124,7 +124,7 @@ When invoked with a **focus** parameter, review ONLY that area. Ignore other iss
 | B (Domain) | Use cases, VOs | Domain vocabulary | `email()`, `validRequest()`, `registerUser()` |
 | C (Infrastructure) | Adapters, repos | Technical names | `findByEmail`, `saveUser`, `fetchProfile` |
 
-**Check:** Zone 2 step interfaces use Zone 2 verbs (`validate`, `process`, `load`, `save`), not Zone 3 (`fetch`, `parse`, `hash`). Sequencer chains maintain same abstraction level.
+**Check:** Zone 2 step interfaces use Zone 2 verbs (`validate`, `process`, `load`, `save`), not Zone 3 (`fetch`, `parse`, `hash`). Sequencer chains maintain same abstraction level. The Zone 2 / Zone 3 naming idea is adapted from [Derrick Brandt's article on clean code](https://medium.com/@brandt.a.derrick/how-to-write-clean-code-actually-5205963ec524).
 
 ---
 

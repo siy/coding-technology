@@ -79,6 +79,8 @@ repository root `CHANGELOG.md`.
   outcome. It saves waiting, not work: `cancel()` resolves a promise as `CoreError.Cancelled` and does not stop
   operations already running (measured: a 300 ms input ran to completion after `allOrCancel` returned). Echoed in the
   *Appendix C* aggregation entry.
+- *Basic Patterns* ("The Three-Zone Framework", "Zone-Based Naming Vocabulary") and *Appendix D* ("The zones"): the credit
+  to [Derrick Brandt's article on clean code](https://medium.com/@brandt.a.derrick/how-to-write-clean-code-actually-5205963ec524), from which the zone idea is adapted. It was in the retired coding guide and was lost in 4.0.0.
 
 ## [5.2.1] - 2026-10-11
 

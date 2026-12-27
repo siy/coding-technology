@@ -13,8 +13,6 @@
 
 ### Zone-Based Naming (Abstraction Levels)
 
-> **Source:** Adapted from [Derrick Brandt's systematic approach](https://medium.com/@brandt.a.derrick/how-to-write-clean-code-actually-5205963ec524).
-
 Use zone-appropriate verbs to maintain consistent abstraction levels. The rule and the tables are
 book-owned and reproduced below.
 
@@ -28,6 +26,8 @@ return ValidRequest.validRequest(request)
 ```
 
 <!-- book:zone-verbs -->
+> **Credit:** Zone-based naming is adapted from [Derrick Brandt's article on clean code](https://medium.com/@brandt.a.derrick/how-to-write-clean-code-actually-5205963ec524), modified to fit JBCT patterns.
+
 **The zone is the constraint; the verb lists below are illustrative, not exhaustive.** A name is
 correct when its verb matches the altitude it is declared at, not when it appears in a table. The
 tables name representative verbs for each zone so the distinction has something concrete to stand

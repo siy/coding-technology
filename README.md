@@ -113,7 +113,7 @@ public record Username(String value) {
 
 // Composite request — validation errors accumulate
 public record CreateUserRequest(Username username, Email email) {
-    public static Result<CreateUserRequest> request(String rawName, String rawEmail) {
+    public static Result<CreateUserRequest> createUserRequest(String rawName, String rawEmail) {
         return Result.all(Username.username(rawName),
                           Email.email(rawEmail))
                      .map(CreateUserRequest::new);

@@ -147,7 +147,7 @@ Same slice model, different granularity. A service slice wraps an entire legacy 
 
 [Slice is the executable unit](https://dev.to/siy/slices-the-right-size-for-microservices-5cco). It can be big or small as necessary and convenient. The architecture accommodates both monolith migration and greenfield development simultaneously. Your legacy system gains fault tolerance while new features get maximum deployment flexibility.
 
-## Scaling: Two Levels, Three Tiers of Intelligence
+## Scaling: Slices And Nodes
 
 ### Two-Level Horizontal Scaling
 
@@ -158,17 +158,19 @@ Aether scales in two dimensions independently:
 
 Independent controls, combined effect. Each node hosts at most one instance of a given slice, so scaling a slice beyond the current node count requires adding nodes first. Add 2 more nodes to a 3-node cluster, then scale a hot slice to 5 instances — one per node. No coordination between the two dimensions required.
 
-### Three-Tier Decision System
+### How Scaling Decisions Are Made
 
-**Tier 1 — Decision Tree (1-second intervals).** Instant reactive decisions based on CPU utilization, request latency, queue depth, and error rate. CPU above 70%? Add an instance. Below 30% sustained? Remove one (if above minimum). Latency exceeding P95 threshold? Scale up. Error rate above 1% due to timeouts? Scale up. Deterministic, predictable, fast. Handles routine load changes with configurable cooldown periods — 30 seconds for scale-up, 5 minutes for scale-down — to prevent oscillation.
+**Today: a reactive decision tree (5-second intervals).** The leader scores each slice on its own load: active invocations and P95 latency, compared with that slice's recent average, so a score of 1.0 means average load. By default it adds one instance when the score reaches 1.5 and removes one when the score falls to 0.5, but never goes below the minimum. CPU does not trigger scaling, because it belongs to a node and cannot be attributed to one slice. A high error rate blocks scaling in both directions. Scaling also pauses while an instance is starting or stopping, and a slice waits 10 seconds after its new instance becomes active. The rules react to load that has already arrived. They do not predict it.
 
-**Tier 2 — TTM Predictor (60-second intervals).** An ONNX-based machine learning model (Tiny Time Mixers) analyzing a 60-minute sliding window of metrics — CPU usage, request rate, P95 latency, active instances. Forecasts load and adjusts the Decision Tree's thresholds preemptively. If TTM predicts a load increase, it lowers the scale-up CPU threshold by 20% so the reactive tier responds earlier. The cluster scales before the spike arrives, not after. The key design principle: the cluster always survives on Tier 1 alone. TTM enhances; it doesn't replace. If TTM fails — model load error, insufficient data, inference failure — the Decision Tree continues with default thresholds. The error is logged and recorded in metrics. No scaling disruption.
+The decision tree changes the number of slice instances. It does not add machines. The number of nodes changes when you ask for it, for example with `aether cluster scale`.
 
-**Tier 3 — LLM-based (planned).** Long-term capacity planning and cluster health monitoring. Seasonal pattern prediction, maintenance window planning, anomaly investigation. This tier is not yet implemented — the current system operates with Tiers 1 and 2.
+**Planned: an LLM-based tier.** Long-term capacity planning and cluster health monitoring. Seasonal pattern prediction, maintenance window planning, anomaly investigation. This tier is not yet implemented.
 
 Fault tolerance makes preemptible instances viable for burst scaling. If a spot instance gets reclaimed, the cluster survives — it was designed for nodes to disappear.
 
-You don't need a PhD in distributed systems or a dedicated platform team. The scaling system manages itself.
+You don't need a PhD in distributed systems or a dedicated platform team. Slice instances follow the load within the limits you set.
+
+*Corrected 2026-12-28. Earlier versions of this section described three tiers, the second a machine learning model (TTM) that forecasts load and scales ahead of it. That tier was off by default and has been removed from Aether. The signals, the interval and the thresholds of the reactive tier are corrected as well: it does not use CPU or queue depth, and errors do not add instances. Checked against the source of the coming release.*
 
 ## Development Experience: From Laptop To Production
 

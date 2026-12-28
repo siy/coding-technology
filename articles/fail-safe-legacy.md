@@ -117,12 +117,13 @@ Once the foundation is working, possibilities open up.
 
 More slices mean more of your system becomes fault-tolerant. The relatively independent parts you migrated first are now proven. You understand the pattern. The next extraction is faster.
 
-Aether's operational model scales beyond manual management. A three-tier control system handles increasingly complex decisions:
-- **Decision trees** handle routine scaling—deterministic, predictable, fast
-- **TTM (predictive models)** detect patterns and scale preemptively
-- **LLM agents** (planned) handle capacity planning and anomaly investigation
+Aether scales slices without manual work:
+- **A decision tree** adds or removes instances of a slice, one at a time, from that slice's own load: active invocations and P95 latency
+- **LLM agents** (planned) will handle capacity planning and anomaly investigation
 
 You're not just surviving anymore. You're building toward a system that manages itself.
+
+*Corrected 2026-12-28. Earlier versions of this section also listed predictive models (TTM) that scale ahead of the load. That part was off by default and has been removed from Aether. Scaling reacts to load that has already arrived. The number of nodes changes when you ask for it.*
 
 ## Conclusion
 

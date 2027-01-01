@@ -150,6 +150,29 @@ analysis, from a 2026-10-05 article and its comment thread). Nothing ruled.
   dissolution in *The Judgment That Stays Human* already argues why; any mention must not present a
   coverage score as a result.
 
+### 7. Prior art: widen the shelf; the probe as a halt resolution (2026-12-09) — `proposed`
+
+Cross-book item. The shape, the controls and the open questions Q1-Q8 are in
+`book-pfd-meta/PLANNED-CHANGES.md` item 24. Q7 asks whether AS gets a full section; proposed: no.
+
+- **Widen the shelf.** *The shelf this book sits on* (`references.md:5-13`) already positions each work in
+  one line. Give each entry a coincides/differs sentence and keep the form; a separate section would
+  duplicate it.
+- **New entries:** Coplien and Harrison, BuildPrototypes, with Cockburn's ClearTheFog as quoted there, beside
+  the halts in `when-derivation-says-no.md`.
+- **Candidate content: the probe.** The knowledge gap (`when-derivation-says-no.md:53`) assumes someone
+  can answer, and turns the stall into an elicitation list. Unexplored territory assumes the gap is in the
+  ledger. BuildPrototypes names a third case: nobody can answer, because the missing knowledge is about the
+  product, not the process. Its move is a small, scoped, priced, throwaway probe that resolves one named
+  UNKNOWN. Its limit comes from the same pattern: prototypes "almost never can demonstrate capacity,
+  reliability, or performance". So a probe may resolve rows about requirements and interaction, never rows
+  about capacity, reliability or performance; those stay UNKNOWN until the ledger holds an operational
+  record.
+- **Unknown unknowns.** AS handles known unknowns (`axes-and-ledger.md:67`, "UNKNOWN derives a null
+  position"). ClearTheFog addresses the other kind ("you don't know what it is that you don't know"). AS's
+  only answer to that today is blind runs after the fact. State it as a limit, or add a move.
+- Open: is the probe a note in *When the Derivation Says No* or a worksheet step?
+
 ## Carried from the book review
 
 ### 4. The design space is not proven complete — `open`
